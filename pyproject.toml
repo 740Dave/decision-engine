@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# The distribution is named dsd-engine and imports as dsd_engine; the repository is named decision-engine.
+# No package index release is made: install from a clone or a git URL (see README.md).
+name = "dsd-engine"
+version = "0.1.0"
+description = "A decision-support-document engine: DSDs in, plain-text .lts answer files out."
+readme = "README.md"
+requires-python = ">=3.11"   # suite measured on 3.11, 3.12, 3.13 and 3.14; 3.10 and older are untested
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "740Dave" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX",   # fcntl locks: not Windows. Run on macOS; Linux not run
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/740Dave/decision-engine"
+Repository = "https://github.com/740Dave/decision-engine"
+
+[project.scripts]
+dsd-engine = "dsd_engine.cli:main"
+
+[project.optional-dependencies]
+# LIMIT: the name `factlattice` on PyPI is a 0.0.0 name-reservation placeholder with no code (reserved by
+# the maintainers on 2026-11-26), so a plain `factlattice` requirement would silently install that empty
+# placeholder and give no engine. The extra therefore names FactLattice's public repository at an exact
+# commit (no tags exist), never a branch. When either package is published to PyPI, this reference moves to a
+# version pin; that change is the trigger to revisit this line. The engine is never required to write or read
+# answer files. tests/test_engine_extra.py checks in a clean venv that the extra gives a working engine.
+engine = ["factlattice @ git+https://github.com/740Dave/factlattice.git@a0bea8b6f0f0698321afb5b6d2a808ec3a345f22"]
+
+[tool.setuptools]
+packages = ["dsd_engine"]
+
+# No `pythonpath` here: it put the source tree ahead of the installed package in a test run, so an
+# "installed" run tested the source. tests/conftest.py now adds the source tree to the path only for a
+# source run (DSD_TEST_USE_INSTALLED unset).
+[tool.pytest.ini_options]
+testpaths = ["tests"]

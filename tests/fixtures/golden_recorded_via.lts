@@ -1,0 +1,55 @@
+---
+title: "DSD Engine — DSD Answers (DEC-DSD-*)"
+id: "SPEC:DSD-ANSWERS-DSD-@@HEX_UPPER@@"
+domain: DSD
+scope: "Minted DSD-answer nodes. One root per answered DSD + one child per answered decision. Machine-written; do not hand-edit."
+status: runtime
+---
+# DSD Engine — DSD Answers [SPEC:DSD-ANSWERS-DSD-@@HEX_UPPER@@]
+
+## DSD answers for agent-one (dsd-@@HEX_LOWER@@) [DEC-DSD-@@HEX_UPPER@@]
+
+- dsd-id: dsd-@@HEX_LOWER@@
+- instance-id: agent-one
+- answered-count: 2
+- answered-decisions: D1, D2
+- status: answered
+- source-path: sample_dsd.md
+- decided-in-session: 2026-01-02
+- recorded-via: library-ungated
+
+## DSD answer D1 — Ship the first release? pending review [DEC-DSD-@@HEX_UPPER@@-D1]
+
+- part-of: [DEC-DSD-@@HEX_UPPER@@]
+- dsd-id: dsd-@@HEX_LOWER@@
+- decision-ref: D1
+- chosen: Ship now
+- comment: Agreed. ¶ But keep the [changelog] short; ¶ mark and a — dash.
+- agreed-with-recommendation: true
+- decided-in-session: 2026-01-02
+- question: Ship the first release? [pending review]
+- theme: Theme Release
+- option-position-chosen: 1
+- option-count: 2
+- recommended-position: 1
+- has-comment: true
+- seconds-from-sent-to-answered: 600
+- answered-at: 2026-01-02T00:10:00Z
+
+## DSD answer D2 — Which name for the library? [DEC-DSD-@@HEX_UPPER@@-D2]
+
+- part-of: [DEC-DSD-@@HEX_UPPER@@]
+- dsd-id: dsd-@@HEX_LOWER@@
+- decision-ref: D2
+- chosen: Beta
+- comment: (none)
+- agreed-with-recommendation: n/a
+- decided-in-session: 2026-01-02
+- question: Which name for the library?
+- theme: Theme Naming
+- option-position-chosen: 2
+- option-count: 2
+- recommended-position: 0
+- has-comment: false
+- seconds-from-sent-to-answered: 600
+- answered-at: 2026-01-02T00:10:00Z
